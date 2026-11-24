@@ -12,10 +12,16 @@ class Expenses extends StatefulWidget{
   }
 }
 
-class _ExpensesState extends State<Expenses>{
+class _ExpensesState extends State<Expenses>{ 
+  void _addExpense(Expense expense){ //function that adds expenses to the list, passing it over to new_expense
+    setState(() {
+      _registeredExpenses.add(expense);
+    });
+  }
+
   void _openAddExpenseOverlay(){
       showModalBottomSheet(context: context, 
-      builder: (ctx)=> NewExpense());
+      builder: (ctx)=> NewExpense(onAddExpense:_addExpense));
     }
 
   final List<Expense> _registeredExpenses = [
