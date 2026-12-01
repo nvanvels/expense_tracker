@@ -1,3 +1,5 @@
+import 'dart:nativewrappers/_internal/vm/bin/vmservice_io.dart';
+
 import 'package:expense_tracker/widgets/expenses_list.dart';
 import 'package:expense_tracker/models/expense.dart';
 import 'package:expense_tracker/widgets/new_expense.dart';
@@ -55,6 +57,15 @@ class _ExpensesState extends State<Expenses> {
 
   @override
   Widget build(BuildContext context) {
+    Widget mainContent = const Center(child: Text("No expenses found. Click + to add one."
+    ),
+    );
+    if(_registeredExpenses.isNotEmpty) {
+      mainContent = ExpensesList(
+              onRemoveExpense: _removeExpense,
+              expenses: _registeredExpenses,
+            );
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text("Expense Tracker"),
@@ -66,10 +77,7 @@ class _ExpensesState extends State<Expenses> {
         children: [
           Text("Chart Here..."),
           Expanded(
-            child: ExpensesList(
-              onRemoveExpense: _removeExpense,
-              expenses: _registeredExpenses,
-            ),
+            child: mainContent
           ),
         ],
       ),
