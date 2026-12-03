@@ -2,6 +2,7 @@ import 'package:expense_tracker/models/expense.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+
 final formatter = DateFormat.yMd();
 class NewExpense extends StatefulWidget {
   const NewExpense({super.key, required this.onAddExpense});
@@ -72,8 +73,12 @@ class _NewExpenseState extends State<NewExpense> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(16),
+    final keyboardSpace = MediaQuery.of(context).viewInsets.bottom;
+    return SizedBox(
+      height:double.infinity,
+      child: SingleChildScrollView(
+     child:Padding(
+       padding: EdgeInsets.fromLTRB(16, 48, 16, keyboardSpace + 16),
       child: Column(
         children: [
           TextField(
@@ -157,6 +162,8 @@ class _NewExpenseState extends State<NewExpense> {
           ),
         ],
       ),
+    ),
+    ),
     );
   }
 }
