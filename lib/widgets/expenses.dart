@@ -73,6 +73,9 @@ class _ExpensesState extends State<Expenses> {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    print("Width ${MediaQuery.of(context).size.width}");
+    print("Height ${MediaQuery.of(context).size.height}");
     Widget mainContent = const Center(child: Text("No expenses found. Click + to add one."
     ),
     );
@@ -89,14 +92,20 @@ class _ExpensesState extends State<Expenses> {
           IconButton(icon: Icon(Icons.add), onPressed: _openAddExpenseOverlay),
         ],
       ),
-      body: Column(
+      body: width < 600 ? Column(
         children: [
           Chart(expenses: _registeredExpenses),
           Expanded(
             child: mainContent
           ),
         ],
-      ),
+      )
+      : Row(children: [
+        Chart(expenses: _registeredExpenses),
+        Expanded(child: mainContent,
+        ),
+      ],)
     );
   }
+ 
 }
